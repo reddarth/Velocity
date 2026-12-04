@@ -19,14 +19,12 @@ GOOD_COLOR = "#16A34A"
 WARN_COLOR = "#D97706"
 BAD_COLOR = "#DC2626"
 
-# Store load thresholds & colours
 LOAD_COLORS = {
-    "low": "#16A34A",     # Green (0-2 queued)
-    "medium": "#D97706",  # Amber (3-6 queued)
-    "high": "#DC2626",    # Red (7+ queued)
+    "low": "#16A34A",
+    "medium": "#D97706",
+    "high": "#DC2626",
 }
 
-# Fixed colour per rider status
 RIDER_STATUS_COLORS = {
     "idle": "#64748B",
     "to_store": "#2563EB",
@@ -45,12 +43,11 @@ EVENT_BAND_COLORS = {
 
 CUSTOM_CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-html, body, [class*="css"] {{
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-variant-numeric: tabular-nums;
+.stApp {{
+    background-color: {PAGE_BG};
     color: {TEXT_PRIMARY};
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
 }}
 
 .block-container {{
@@ -62,8 +59,8 @@ html, body, [class*="css"] {{
     background: {SURFACE_BG};
     border: 1px solid {BORDER_COLOR};
     border-radius: 6px;
-    padding: 0.85rem 1.1rem;
-    margin-bottom: 0.9rem;
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 1rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -72,22 +69,22 @@ html, body, [class*="css"] {{
 }}
 
 .pd-title {{
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     color: {TEXT_PRIMARY};
 }}
 
 .pd-subtitle {{
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     color: {TEXT_MUTED};
-    margin-top: 0.1rem;
+    margin-top: 0.15rem;
 }}
 
 .pd-chips {{
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
     align-items: center;
 }}
 
@@ -98,7 +95,7 @@ html, body, [class*="css"] {{
     background: {PAGE_BG};
     border: 1px solid {BORDER_COLOR};
     border-radius: 4px;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.55rem;
 }}
 
 .pd-chip-tag {{
@@ -108,27 +105,27 @@ html, body, [class*="css"] {{
     background: #F0FDFA;
     border: 1px solid #99F6E4;
     border-radius: 4px;
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.55rem;
 }}
 
 .pd-kpi-card {{
     background: {SURFACE_BG};
     border: 1px solid {BORDER_COLOR};
     border-radius: 6px;
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1rem;
 }}
 
 .pd-kpi-label {{
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     color: {TEXT_MUTED};
     margin-bottom: 0.35rem;
 }}
 
 .pd-kpi-main {{
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: {TEXT_PRIMARY};
     line-height: 1.2;
@@ -137,7 +134,7 @@ html, body, [class*="css"] {{
 .pd-kpi-sub {{
     font-size: 0.8rem;
     color: {TEXT_MUTED};
-    margin-top: 0.3rem;
+    margin-top: 0.35rem;
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
@@ -159,8 +156,9 @@ html, body, [class*="css"] {{
     border-left: 3px solid {PULSE_COLOR};
     border-radius: 6px;
     padding: 0.85rem 1rem;
-    margin: 0.75rem 0;
+    margin: 0.8rem 0;
     font-size: 0.9rem;
+    color: {TEXT_PRIMARY};
 }}
 </style>
 """
@@ -182,8 +180,8 @@ def apply_chart_theme(
 ) -> go.Figure:
     """Apply consistent typography, grid, border, and top-legend styling."""
     fig.update_layout(
-        title=dict(text=title, font=dict(family="Inter, sans-serif", size=15, color=TEXT_PRIMARY), x=0.01),
-        font=dict(family="Inter, sans-serif", size=12, color=TEXT_PRIMARY),
+        title=dict(text=title, font=dict(family="Inter, Segoe UI, sans-serif", size=15, color=TEXT_PRIMARY), x=0.01),
+        font=dict(family="Inter, Segoe UI, sans-serif", size=12, color=TEXT_PRIMARY),
         paper_bgcolor=SURFACE_BG,
         plot_bgcolor=SURFACE_BG,
         height=height,

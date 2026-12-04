@@ -1,13 +1,16 @@
-"""UI component and Streamlit app smoke tests."""
+"""UI component, saved-log loader, and Streamlit app smoke tests."""
 
 import ast
 from pathlib import Path
 
+from pulse.metrics import compare, compute_kpis
 from pulse.ui.charts import delivery_histogram, hourly_on_time_chart, order_journey_chart, store_queue_chart
 from pulse.ui.live_map import build_city_map, build_side_by_side_maps, extract_replay_data, load_config_assumptions, step_live_summary
-from pulse.metrics import compute_kpis
+from pulse.ui.loader import load_saved_pair
+from pulse.ui.views import comparison_dataframe, history_entry
 
 APP_PATH = Path(__file__).resolve().parent.parent / "app.py"
+OUTPUTS_DIR = Path(__file__).resolve().parent.parent / "outputs"
 
 
 def test_app_parses_and_stays_under_300_lines():
@@ -17,8 +20,8 @@ def test_app_parses_and_stays_under_300_lines():
     assert len(source.splitlines()) <= 300
 
 
-def test_ui_charts_and_maps_render_from_seed42_logs(seed42_scenario, seed42_results):
-    """All Plotly chart and live map builders run from SimulationResult logs."""
+def test_ui_charts_maps_and_views_render_from_seed42_logs(seed42_scenario, seed42_results):
+    """All Plotly charts, live maps, tables, and history helpers run from logs."""
     base_res, pulse_res = seed42_results
     base_kpis = compute_kpis(base_res)
     pulse_kpis = compute_kpis(pulse_res)
@@ -30,6 +33,11 @@ def test_ui_charts_and_maps_render_from_seed42_logs(seed42_scenario, seed42_resu
     assert len(delivery_histogram(base_dfs[0], pulse_dfs[0]).data) == 2
     assert len(order_journey_chart(base_res.order_logs[0], pulse_res.order_logs[0]).data) == 2
 
+    comp_df = comparison_dataframe(base_kpis, pulse_kpis)
+    assert len(comp_df) == len(compare(base_kpis, pulse_kpis))
+    hist = history_entry("Test", 42, True, True, True, 15.0, base_kpis, pulse_kpis)
+    assert hist["Orders"] == base_kpis.total_orders
+
     step_19h = 19.0 * 3600.0
     summary = step_live_summary(pulse_dfs[0], pulse_dfs[2], step_19h)
     assert summary["delivered_count"] > 0
@@ -39,3 +47,14 @@ def test_ui_charts_and_maps_render_from_seed42_logs(seed42_scenario, seed42_resu
     assumptions_df = load_config_assumptions()
     assert len(assumptions_df) >= 20
     assert all(assumptions_df["Assumption"].str.len() > 0)
+
+
+def test_saved_outputs_loader_reconstructs_seed42_if_present():
+    """If outputs/ has seed 42 logs, loader reconstructs valid KPIs."""
+    loaded = load_saved_pair(42, OUTPUTS_DIR)
+    if loaded is not None:
+        base_res, pulse_res = loaded
+        bk = compute_kpis(base_res)
+        pk = compute_kpis(pulse_res)
+        assert bk.total_orders == pk.total_orders == 2729
+        assert pk.delivered_orders > bk.delivered_orders
