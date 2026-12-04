@@ -19,7 +19,8 @@ Joint dark-store selection and rider dispatch simulator for quick commerce, comp
   - `pulse/engine.py` — Shared 30-second step simulation engine + per-step replay logging.
   - `pulse/metrics.py` — KPI calculation, sanity checks, and CSV output writer.
 - `api/` — Thin FastAPI layer with Pydantic I/O models calling `pulse/`.
-- `app.py` — Thin Streamlit dashboard layer calling `pulse/`.
+- `pulse/ui/` — Pure-Python + Plotly design tokens, charts, and live map builders (no Streamlit imports).
+- `app.py` — Thin Streamlit dashboard (`Results`, `Live Operations`, `Scenario Lab`, `Assumptions`, plus `?demo=1`).
 - `run_experiment.py` — CLI runner producing KPI tables and CSV logs in `outputs/`.
 
 ## Windows Setup
@@ -38,4 +39,5 @@ pip install -r requirements.txt
 pytest
 python run_experiment.py --seed 42 --policy both
 python run_experiment.py --seeds 1-10
+streamlit run app.py
 ```
